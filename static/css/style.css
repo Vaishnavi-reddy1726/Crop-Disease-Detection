@@ -1,0 +1,43 @@
+body {
+  background-image: url('https://media.istockphoto.com/id/1092630816/photo/soybean-plantation-at-sunny-day.jpg?s=612x612&w=0&k=20&c=afMfiArGcv39EO0Dz4lputqXvuQuJ3PrC12cXlXvOZQ=');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  font-family: Arial, sans-serif;
+  color: #333333;
+  margin: 0;
+  padding: 20px;
+  background-attachment: fixed; 
+}
+
+
+h2, h3 {
+  color: #2e8b57;
+}
+
+button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+ul li {
+  margin-bottom: 6px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  background: #ffffff;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(46,139,87,0.2);
+}

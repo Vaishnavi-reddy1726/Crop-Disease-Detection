@@ -1,0 +1,14 @@
+# Ignore large data and cache files
+uploads/
+instance/
+PlantVillages/
+*.npy
+*.h5
+__pycache__/
+*.pkl
+*.zip
+*.tar
+*.rar
+.DS_Store
+.env
+venv/

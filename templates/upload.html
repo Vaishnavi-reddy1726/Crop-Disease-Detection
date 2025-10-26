@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Disease Detection</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Upload a Tomato Leaf Image for Disease Detection</h2>
+        {% if message %}
+            <p style="color:red;">{{ message }}</p>
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required />
+            <br><br>
+            <button type="submit">Upload & Predict</button>
+        </form>
+        <p><a href="{{ url_for('history') }}">View Your Upload History</a></p>
+    </div>
+</body>
+</html>

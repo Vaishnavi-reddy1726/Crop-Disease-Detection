@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Upload History - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Upload History for {{ current_user.username }}</h2>
+        
+        {% if uploads %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Predicted Disease</th>
+                        <th>Confidence (%)</th>
+                        <th>Uploaded At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in uploads %}
+                    <tr>
+                        <td>
+                            <img src="{{ url_for('static', filename=record.image_filename) }}" alt="Upload Image" width="120">
+                        </td>
+                        <td>{{ record.predicted_class }}</td>
+                        <td>{{ '%.2f'|format(record.confidence) }}</td>
+                        <td>{{ record.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No uploads yet. <a href="{{ url_for('upload_predict') }}">Upload an image</a> to see history here.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('upload_predict') }}">Upload New Image</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
+    </div>
+</body>
+</html>
